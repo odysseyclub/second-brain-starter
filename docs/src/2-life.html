@@ -1,0 +1,40 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.st{position:absolute;top:190px;width:232px;height:290px;border:1px solid var(--n);padding:20px 18px}
+.st .n{font-size:20px;color:var(--g)}.st h2{font-size:28px;font-weight:600;margin:4px 0 10px;line-height:1.25}
+.st p{font-size:20px;line-height:1.5;color:var(--g);margin-bottom:12px}.st code{display:block;white-space:normal;word-break:break-all;font-size:16px;line-height:1.4}
+.st.last{background:var(--n);color:#fff}.st.last .n,.st.last p{color:#D5DAE8}.st.last code{background:#fff;color:var(--n)}
+pre{font-family:"SF Mono",Menlo,monospace;font-size:21px;line-height:1.6}
+table{border-collapse:collapse;font-size:22px;width:100%}td,th{border:1px solid var(--l);padding:10px 14px;text-align:left;font-weight:400}th{background:var(--b);font-weight:600}
+</style></head><body>
+<h1>노트 한 장의 일생</h1>
+<div class="sub">확증편향이라는 개념 하나가 메모에서 발표 자료가 되기까지</div>
+<svg width="1920" height="1080" fill="#16295A"><g id="a"></g></svg>
+<script>
+const S=[["1","생각이 떠오름","수업 중이든 길에서든. 일단 적는다.","(어디서든)"],
+["2","Inbox에 던짐","제목만 있어도 된다. 정리는 나중에.","Inbox/예시-떠오른-생각.md"],
+["3","템플릿으로 정리","새 노트에 Concept Note 틀을 입힌다.","Settings/Templates/Concept Note.md"],
+["4","속성 채우기","type, status, up을 적는다.","Atlas/Dots/확증편향.md"],
+["5","Bases 표에 뜸","type이 concept인 노트가 자동으로 모인다.","Atlas/Maps/Bases/Concepts.base"],
+["6","다른 노트와 링크","지도와 책 노트에 [[확증편향]]을 건다.","Atlas/Maps/예시-심리학-지도.md"],
+["7","발표로 내보냄","쌓은 개념을 꺼내 쓴다.","Efforts/Ongoing/예시-발표-연습.md"]];
+let h="";S.forEach((s,i)=>{const x=80+i*(232+22);h+=`<div class="st ${i==6?'last':''}" style="left:${x}px"><div class="n">단계 ${s[0]}</div><h2>${s[1]}</h2><p>${s[2]}</p><code>${s[3]}</code></div>`;
+if(i<6)h+=`<div style="position:absolute;left:${x+232}px;top:320px;width:22px;text-align:center;font-size:20px">▸</div>`});
+document.body.insertAdjacentHTML("beforeend",h);
+</script>
+<div class="box soft" style="left:80px;top:540px;width:560px;height:400px">
+<div class="s" style="font-size:20px;color:var(--g);margin-bottom:10px">단계 4 · 확증편향.md 맨 위</div>
+<pre>---
+title: 확증편향
+type: concept
+status: live
+up: "[[예시-심리학-지도]]"
+---</pre><div class="f" style="font-size:20px;color:var(--g);margin-top:12px">이 다섯 줄이 이름표다.</div></div>
+<div class="box soft" style="left:680px;top:540px;width:700px;height:400px">
+<div class="s" style="font-size:20px;color:var(--g);margin-bottom:10px">단계 5 · Concepts.base가 보여 주는 표</div>
+<table><tr><th>개념</th><th>상태</th><th>들어오는 링크</th></tr><tr><td>확증편향</td><td>live</td><td>2</td></tr><tr><td>작업기억</td><td>draft</td><td>1</td></tr></table>
+<div class="f" style="font-size:20px;color:var(--g);margin-top:16px">표는 따로 만들지 않는다.<br>속성을 고치면 표도 바뀐다.</div></div>
+<div class="box soft" style="left:1420px;top:540px;width:420px;height:400px">
+<div class="s" style="font-size:20px;color:var(--g);margin-bottom:10px">단계 6 · 연결</div>
+<div class="f" style="font-size:22px;line-height:1.9"><code>예시-심리학-지도</code><br>&nbsp;&nbsp;&nbsp;&nbsp;│ [[확증편향]]<br><code>확증편향</code><br>&nbsp;&nbsp;&nbsp;&nbsp;│ [[예시-생각에-관한-생각]]<br><code>예시-생각에-관한-생각</code></div></div>
+<div class="foot">파일 이름은 이 스타터팩에 들어 있는 예시 노트 그대로다. 열어서 직접 확인할 수 있다.</div>
+</body></html>

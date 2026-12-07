@@ -1,0 +1,18 @@
+@font-face{font-family:P;src:local("Pretendard Regular"),local("Pretendard-Regular");font-weight:400}
+@font-face{font-family:P;src:local("Pretendard SemiBold"),local("Pretendard-SemiBold");font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--n:#16295A;--l:#CBD1DC;--g:#5A6577;--b:#F4F6FA}
+body{width:1920px;height:1080px;background:#fff;font-family:P,"Pretendard",sans-serif;font-weight:400;color:var(--n);position:relative;overflow:hidden}
+b,.s{font-weight:600}
+h1{position:absolute;left:80px;top:56px;font-size:46px;font-weight:600;letter-spacing:-.5px}
+.sub{position:absolute;left:80px;top:122px;font-size:24px;color:var(--g)}
+.box{position:absolute;border:1px solid var(--n);background:#fff;padding:24px 28px}
+.box.soft{border-color:var(--l)}
+.box h2{font-size:30px;font-weight:600;margin-bottom:6px}
+.box .d{font-size:22px;color:var(--g);margin-bottom:14px}
+.box .f{font-size:21px;line-height:1.55}
+.box .f span{color:var(--g)}
+code,.c{font-family:"SF Mono",Menlo,monospace;font-size:19px;background:var(--b);border:1px solid var(--l);padding:2px 8px;white-space:nowrap}
+.tag{position:absolute;font-size:19px;color:var(--g)}
+svg{position:absolute;left:0;top:0}
+.foot{position:absolute;left:80px;bottom:36px;font-size:19px;color:var(--g)}

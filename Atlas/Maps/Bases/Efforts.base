@@ -1,0 +1,36 @@
+filters:
+  and:
+    - file.inFolder("Efforts")
+    - type == "effort"
+formulas:
+  state: if(file.inFolder("Efforts/On"), "On", if(file.inFolder("Efforts/Ongoing"), "Ongoing", if(file.inFolder("Efforts/Simmering"), "Simmering", "Sleeping")))
+  days_since_update: if(updated, (today() - date(updated)).days, (today() - date(created)).days)
+properties:
+  formula.state:
+    displayName: 상태
+  formula.days_since_update:
+    displayName: 경과일
+  rank:
+    displayName: 우선순위
+  updated:
+    displayName: 최근 업데이트
+views:
+  - type: table
+    name: 전체
+    order:
+      - file.name
+      - formula.state
+      - rank
+      - formula.days_since_update
+    sort:
+      - property: rank
+        direction: DESC
+  - type: table
+    name: On만
+    filters:
+      and:
+        - file.inFolder("Efforts/On")
+    order:
+      - file.name
+      - rank
+      - updated

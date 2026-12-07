@@ -1,0 +1,27 @@
+filters:
+  and:
+    - type == "book"
+properties:
+  author:
+    displayName: 저자
+  rating:
+    displayName: 별점
+  status:
+    displayName: 상태
+views:
+  - type: table
+    name: 책 목록
+    order:
+      - file.name
+      - author
+      - rating
+      - status
+    sort:
+      - property: rating
+        direction: DESC
+  - type: cards
+    name: 카드로 보기
+    order:
+      - file.name
+      - author
+      - rating

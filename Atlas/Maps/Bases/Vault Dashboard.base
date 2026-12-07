@@ -1,0 +1,30 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("Settings")'
+formulas:
+  days_old: (today() - file.mtime).days
+properties:
+  type:
+    displayName: 종류
+  formula.days_old:
+    displayName: 며칠 전
+views:
+  - type: table
+    name: 최근 수정 20개
+    limit: 20
+    order:
+      - file.name
+      - type
+      - formula.days_old
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 속성 type이 빈 노트
+    filters:
+      and:
+        - type == ""
+    order:
+      - file.name
+      - file.folder

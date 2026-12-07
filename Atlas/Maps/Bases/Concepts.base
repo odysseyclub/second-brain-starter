@@ -1,0 +1,29 @@
+filters:
+  and:
+    - type == "concept"
+formulas:
+  links_in: file.backlinks.length
+properties:
+  formula.links_in:
+    displayName: 들어오는 링크
+  status:
+    displayName: 상태
+views:
+  - type: table
+    name: 개념 목록
+    order:
+      - file.name
+      - status
+      - formula.links_in
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 더 써야 할 것 (draft)
+    filters:
+      and:
+        - status == "draft"
+    order:
+      - file.name
+      - formula.links_in
